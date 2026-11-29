@@ -367,29 +367,6 @@ body{font-size:18px}
 @media (max-width:760px){.hero-proof .link-gold{white-space:normal}.intl .ig{grid-template-columns:1fr}.intl .gl{max-width:260px;margin:0 auto;width:100%;order:-1}.intl ul{gap:20px 14px}.engine-facts{gap:24px 16px}}
 @media (prefers-reduced-motion:reduce){.intl .flow,.intl .pp,.intl .orb,.intl .sheen,.intl .home-r{animation:none!important}.intl .arc,.intl .pin,.intl .d{transition:none}}
 
-/* ===== growth-2027-b: "Sound familiar?" strip in hero ===== */
-.pstrip{margin-top:48px}
-.pstrip-label{margin:0 0 14px}
-.pstrip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.ptile{display:flex;flex-direction:column;gap:8px;min-width:0;padding:18px 0 0;border-top:3px solid #FFFFFF;color:inherit;text-decoration:none;background:none}
-.ptile.is-main{border-top-color:var(--red-text)}
-.ptile-n{font-size:14px;font-weight:800;letter-spacing:.08em;color:var(--red-text)}
-.ptile-h{font-family:var(--body);font-size:23px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:#FFFFFF;transition:color .15s}
-.ptile-p{font-size:15px;line-height:1.45;color:var(--text-2)}
-.ptile-go{align-self:flex-start;margin-top:4px;font-size:15px;font-weight:700;color:var(--red-text);border-bottom:1.5px solid var(--red-text);white-space:normal}
-.ptile:hover .ptile-h{color:var(--red-text)}
-.ptile:hover .ptile-go{color:#FFFFFF;border-color:#FFFFFF}
-.hero .pstrip + .proof{margin-top:48px}
-@media (max-width:760px){
-  .pstrip{margin-top:40px}
-  .pstrip-grid{grid-template-columns:1fr;gap:18px}
-  .ptile{padding-top:14px;gap:6px}
-  .ptile-h{font-size:19px}
-  .ptile-p{font-size:15px}
-  .hero .pstrip + .proof{margin-top:40px}
-}
-/* ===== end growth-2027-b strip ===== */
-
 /* Edimo compact card */
 .feature.compact{grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:28px 48px;align-items:center;padding:32px 40px}
 .feature.compact .feature-title{font-size:clamp(30px,3vw,44px);line-height:1}
@@ -438,15 +415,8 @@ body{font-size:18px}
         
         <div class="hero-ctas">
           <a class="btn btn-gold" href="https://calendly.com/hallo-milanobetko/30min" target="_blank" rel="noopener">Request a free 30-minute growth review</a>
+          <a class="link" href="https://milanobetko.com/b2b-acquisition/">Explore the Acquisition Engine</a>
         </div>
-      </div>
-    </div>
-    <div class="pstrip" aria-labelledby="h-pstrip">
-      <p class="eyebrow pstrip-label" id="h-pstrip">Sound familiar?</p>
-      <div class="pstrip-grid">
-        <a class="ptile" href="https://calendly.com/hallo-milanobetko/30min" target="_blank" rel="noopener"><span class="ptile-n">01</span><span class="ptile-h">Profit not growing enough.</span><span class="ptile-p">A prioritized 12-month growth plan in 2 to 4 weeks.</span><span class="ptile-go">Book a 30-minute call &#8594;</span></a>
-        <a class="ptile" href="https://calendly.com/hallo-milanobetko/30min" target="_blank" rel="noopener"><span class="ptile-n">02</span><span class="ptile-h">Marketing needs a senior lead.</span><span class="ptile-p">Fractional or interim CMO, accountable for revenue and margin.</span><span class="ptile-go">Book a 30-minute call &#8594;</span></a>
-        <a class="ptile is-main" href="https://milanobetko.com/b2b-acquisition/"><span class="ptile-n">03</span><span class="ptile-h">Too few qualified B2B leads.</span><span class="ptile-p">A system for qualified meetings, live in 3-5 weeks.</span><span class="ptile-go">Explore the Acquisition Engine &#8594;</span></a>
       </div>
     </div>
     <div class="proof" aria-label="Track record in numbers">
@@ -464,6 +434,19 @@ body{font-size:18px}
   </div>
 </section>
 
+<section class="section" id="roles" aria-labelledby="h-problems">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="display" id="h-problems"><span class="gold">01</span>  Sound familiar?</h2>
+    </div>
+    <div class="problems">
+      <div class="problem"><span class="n">01</span><div><h3>Profit not growing enough.</h3><p>In 2 to 4 weeks, I turn your P&amp;L, funnel and market data into a prioritized 12-month growth plan. Yours to run, with or without me.</p><a class="link-gold go" href="https://calendly.com/hallo-milanobetko/30min" target="_blank" rel="noopener">Book a 30-minute call &#8594;</a></div></div>
+      <div class="problem"><span class="n">02</span><div><h3>Marketing needs a senior lead.</h3><p>I lead your marketing team, agencies and budget as your fractional or interim CMO, with accountability for revenue and margin.</p><a class="link-gold go" href="https://calendly.com/hallo-milanobetko/30min" target="_blank" rel="noopener">Book a 30-minute call &#8594;</a></div></div>
+      <div class="problem"><span class="n">03</span><div><h3>Too few qualified B2B leads.</h3><p>We map your market, reach the right decision-makers and build a system for booking qualified meetings. It goes live in 3-5 weeks and stays yours.</p><a class="link-gold go" href="https://milanobetko.com/b2b-acquisition/">Explore the Acquisition Engine &#8594;</a></div></div>
+    </div>
+    
+  </div>
+</section>
 
 
 
@@ -476,7 +459,7 @@ body{font-size:18px}
 <section class="section" id="systems" aria-labelledby="h-systems">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="display" id="h-systems"><span class="gold">01</span>  The system I design and run</h2>
+      <h2 class="display" id="h-systems"><span class="gold">02</span>  The system I design and run</h2>
       <p class="meta-label">Standalone programme</p>
     </div>
     <article class="sys engine">
@@ -502,7 +485,7 @@ body{font-size:18px}
 <section class="section intl" id="expansion" aria-labelledby="h-intl">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="display" id="h-intl"><span class="gold">02</span>  The same engine, for new markets</h2>
+      <h2 class="display" id="h-intl"><span class="gold">03</span>  The same engine, for new markets</h2>
       <p class="meta-label">International expansion</p>
     </div>
     <div class="ig">
@@ -529,7 +512,7 @@ body{font-size:18px}
 <section class="section" id="results" aria-labelledby="h-results">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="display" id="h-results"><span class="gold">03</span>  Proven track record</h2>
+      <h2 class="display" id="h-results"><span class="gold">04</span>  Proven track record</h2>
       <p class="meta-label">B2B, B2C &amp; B2B2C</p>
     </div>
 
@@ -564,7 +547,7 @@ body{font-size:18px}
 <section class="section" id="references" aria-labelledby="h-quotes">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="display" id="h-quotes"><span class="gold">04</span>  What clients say</h2>
+      <h2 class="display" id="h-quotes"><span class="gold">05</span>  What clients say</h2>
     </div>
     <div class="quotes three">
       <figure class="quote" style="margin:0"><span class="mark" aria-hidden="true">&#8220;</span><blockquote>Milan fixed the fundamentals, kept what worked and overhauled everything else - most of it :). CEE then went on to outperform EMEA and Global in crucial KPIs. He earned franchisees' trust being strategic and hands-on at the same time. I would work with him again without hesitation.</blockquote><figcaption class="who"><span class="ini" aria-hidden="true">MP</span><span><b>Martin Princ</b><span>CEO CEE / Territory Director CEE, Subway</span></span></figcaption></figure>
