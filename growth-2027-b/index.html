@@ -389,6 +389,16 @@ body{font-size:18px}
   .hero .pstrip + .proof{margin-top:40px}
 }
 /* ===== end growth-2027-b strip ===== */
+
+/* Edimo compact card */
+.feature.compact{grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:28px 48px;align-items:center;padding:32px 40px}
+.feature.compact .feature-title{font-size:clamp(30px,3vw,44px);line-height:1}
+.feature.compact .btn{margin-top:20px}
+.feature.compact .feature-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.feature.compact .stat .stat-num,.feature.compact .stat.is-gold .stat-num{font-size:clamp(30px,3vw,46px);white-space:nowrap}
+.feature.compact .stat-label{font-size:14px}
+@media (max-width:1100px){.feature.compact{grid-template-columns:1fr}}
+@media (max-width:760px){.feature.compact{padding:24px 20px}.feature.compact .feature-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.feature.compact .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -523,12 +533,10 @@ body{font-size:18px}
       <p class="meta-label">B2B, B2C &amp; B2B2C</p>
     </div>
 
-    <article class="feature">
-      <div>
+    <article class="feature compact">
+      <div class="fc-main">
         <p class="feature-eyebrow">Edimo  |  2024 - 2025  |  B2C and B2B</p>
-        <h3 class="display feature-title">From 2 to 7 markets. From a 90% crash to 9x profit.</h3>
-        <p class="feature-sub">After the Covid boom, sales had crashed by 90%. I took over strategy, marketing and the commercial relaunch. We handled 80% of the work in-house. Profit grew 9x in the first 12 months, and we launched in 5 new European markets.</p>
-        <figure class="feature-quote"><blockquote>&#8220;Milan's data based strategy and execution led to strong growth trajectory. He analysed our business of 2023 and proposed new strategy which he executed and delivered consistent results during 2024 and 2025.&#8221;</blockquote><figcaption>Filip Kraj&#269;, Purchase and Logistic Director, Ecoprodukt &amp; Edimo</figcaption></figure>
+        <h3 class="display feature-title">From a 90% crash to 9x profit.</h3>
         <a class="btn btn-dark" href="https://milanobetko.com/edimo-case-study.html">Read the case study &#8594;</a>
       </div>
       <div class="feature-stats">
