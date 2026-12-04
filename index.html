@@ -303,6 +303,33 @@ body{font-size:18px}
 .results-links{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px}
 @media (max-width:760px){.feature.second{padding:28px 22px}}
 @media (max-width:760px){.hero-proof .link-gold,.problem .link-gold{white-space:normal}}
+
+/* Dec 4: references pill, mid CTAs, contact cards, shorter mobile */
+.refs-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1.5px solid var(--red-text);color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.refs-pill b{color:var(--red-text);font-weight:800;font-size:18px}
+.refs-pill:hover{background:var(--red-text);color:#0B0B0B}
+.refs-pill:hover b{color:#0B0B0B}
+.nav{gap:14px}
+.mid-cta{margin:36px 0 0}
+.ccards{flex:0 1 420px;gap:10px}
+.ccard{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border:2px solid #0B0B0B;color:#0B0B0B;text-decoration:none;min-width:0}
+.ccard.is-cal{background:#0B0B0B;color:#FFFFFF}
+.ccard .ck{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.ccard b{font-size:clamp(19px,2vw,22px);font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.ccard .cs{font-size:15px;font-weight:500}
+.ccard:hover{background:#FFFFFF;color:#0B0B0B;border-color:#FFFFFF}
+.contact .ccard,.contact .ccard *{color:inherit}
+@media (max-width:960px){.refs-pill{min-height:40px;padding:0 12px;font-size:14px}.refs-pill b{font-size:16px}}
+@media (max-width:760px){
+  .results .stat.res:nth-child(3),.results .stat.res:nth-child(5),.results .stat.res:nth-child(6),.results .stat.res:nth-child(7){display:none}
+  .quotes .quote:nth-child(3),.quotes .quote:nth-child(4),.quotes .quote:nth-child(6),.quotes .quote:nth-child(7){display:none}
+  .brands,.quotes-note{display:none}
+  .mid-cta .btn{width:100%}
+}
+@media (max-width:420px){.site-header .brand{font-size:15px;letter-spacing:.1em}.refs-pill{padding:0 9px;font-size:13px;gap:4px}.refs-pill b{font-size:15px}.menu-btn{padding:0 12px}}
+@media (max-width:380px){.site-header .brand{font-size:13px;letter-spacing:.05em}.nav{gap:8px}.refs-pill{padding:0 7px;font-size:12px}.refs-pill b{font-size:14px}.menu-btn{padding:0 9px;font-size:13px}}
+@media (max-width:340px){.refs-pill .rl{display:none}.refs-pill::after{content:"refs"}}
+.contact .ccard .ck{color:inherit!important;opacity:.7}
 </style>
 </head>
 <body>
@@ -314,11 +341,11 @@ body{font-size:18px}
       <ul class="nav-links" id="navLinks">
         <li><a href="https://milanobetko.com/services/">Services</a></li>
         <li><a href="#results">Results</a></li>
-        <li><a href="#references">References</a></li>
         <li><a href="#systems">Growth systems</a></li>
         <li><a href="#about">About</a></li>
       </ul>
-      <a class="btn btn-gold" href="#contact">Let's talk</a>
+      <a class="refs-pill" href="https://milanobetko.com/references/" target="_blank" rel="noopener"><b>37</b><span class="rl"> references</span></a>
+      <a class="btn btn-gold" href="https://calendly.com/hallo-milanobetko/30min" target="_blank" rel="noopener">Let's talk</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
     </nav>
   </div>
@@ -342,7 +369,7 @@ body{font-size:18px}
         <p class="lead">I help CEOs find their next source of profitable growth, lead marketing as a fractional or interim CMO, and build B2B acquisition systems for new markets.</p>
         <p class="hero-proof"><a class="link-gold" href="https://milanobetko.com/edimo-case-study.html">Edimo: 9x profit in 12 months. From 2 to 7 markets.</a></p>
         <div class="hero-ctas">
-          <a class="btn btn-gold" href="#contact">Request a free 30-minute growth review</a>
+          <a class="btn btn-gold" href="https://calendly.com/hallo-milanobetko/30min" target="_blank" rel="noopener">Request a free 30-minute growth review</a>
           <a class="link" href="#results">Track record</a>
           <span class="hero-roles">B2B, B2C &amp; B2B2C  |  Fractional  |  Interim  |  Bratislava / Prague</span>
         </div>
@@ -432,6 +459,7 @@ body{font-size:18px}
     </div>
 
     <p class="results-links"><a class="link" href="https://milanobetko.com/results/">All results &#8594;</a><a class="link" href="https://milanobetko.com/references/">Show all 37 references &#8594;</a></p>
+    <p class="mid-cta"><a class="btn btn-gold" href="https://calendly.com/hallo-milanobetko/30min" target="_blank" rel="noopener">Let&#8217;s talk: book 30 minutes</a></p>
     <div class="brands">
       <p class="lbl">Brands I have led or built growth for</p>
       <div class="brand-list">
@@ -456,6 +484,7 @@ body{font-size:18px}
       <figure class="quote" style="margin:0"><span class="mark" aria-hidden="true">&#8220;</span><blockquote>Milan's data based strategy and execution led to strong growth trajectory. He analysed our business of 2023 and proposed new strategy which he executed and delivered consistent results during 2024 and 2025.</blockquote><figcaption class="who"><span class="ini" aria-hidden="true">FK</span><span><b>Filip Kraj&#269;</b><span>Purchase and Logistic Director, Ecoprodukt &amp; Edimo</span></span></figcaption></figure>
     </div>
     <p class="more-refs"><a class="more-link" href="https://milanobetko.com/references/" target="_blank" rel="noopener">Show all 37 references &#8594;</a></p>
+    <p class="mid-cta"><a class="btn btn-gold" href="https://calendly.com/hallo-milanobetko/30min" target="_blank" rel="noopener">Let&#8217;s talk: book 30 minutes</a></p>
     <p class="quotes-note">37 named references across 20 years. More on <a class="link" href="https://www.linkedin.com/in/milanobetko" target="_blank" rel="noopener">LinkedIn</a>.</p>
   </div>
 </section>
@@ -520,12 +549,13 @@ body{font-size:18px}
     <div class="contact-text">
       <h2 class="display contact-title" id="h-contact">Bring one growth question.</h2>
       <p style="margin-top:20px;font-size:20px;font-weight:500;max-width:640px">In 30 minutes, we&#8217;ll look at the decision you&#8217;re facing, the numbers behind it and the next step I&#8217;d recommend. The review is free.</p>
-      <p style="margin-top:20px;font-size:18px;font-weight:600;max-width:620px">Available from Q4 2026 for fractional and interim leadership mandates across CEE and DACH.</p>
+      <p style="margin-top:20px;font-size:18px;font-weight:600;max-width:620px">Available from January 2027 for fractional and interim leadership mandates across CEE and DACH.</p>
     </div>
-    <div class="contact-actions">
-      <a class="btn btn-dark" href="https://calendly.com/hallo-milanobetko/30min" target="_blank" rel="noopener">Request a free 30-minute growth review</a>
-      <a class="btn btn-line" href="https://www.linkedin.com/in/milanobetko" target="_blank" rel="noopener">Connect on LinkedIn</a>
-      <p class="contact-details"><a href="mailto:hallo@milanobetko.com">hallo@milanobetko.com</a> &middot; <a href="mailto:milan.obetko@gmail.com">milan.obetko@gmail.com</a><br><a href="tel:+421911719998">+421 911 719 998</a><br>Bratislava, Slovakia / Prague, Czech Republic</p>
+    <div class="contact-actions ccards">
+      <a class="ccard is-cal" href="https://calendly.com/hallo-milanobetko/30min" target="_blank" rel="noopener"><span class="ck">Calendar</span><b>Book the call</b><span class="cs">Pick a 30-minute slot. Free.</span></a>
+      <a class="ccard" href="mailto:hallo@milanobetko.com?subject=30-minute%20call"><span class="ck">E-mail</span><b>hallo@milanobetko.com</b><span class="cs">or milan.obetko@gmail.com</span></a>
+      <a class="ccard" href="tel:+421911719998"><span class="ck">Phone</span><b>+421 911 719 998</b><span class="cs">Tap to call. Bratislava / Prague.</span></a>
+      <a class="ccard" href="https://www.linkedin.com/in/milanobetko" target="_blank" rel="noopener"><span class="ck">LinkedIn</span><b>Connect on LinkedIn</b></a>
     </div>
   </div>
 </section>
