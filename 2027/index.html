@@ -352,6 +352,18 @@ body{font-size:18px}
 #results .feature-stats{gap:18px 24px}
 #results .feature .stat .stat-num,#results .feature .stat.is-gold .stat-num{font-size:clamp(34px,3.2vw,48px)}
 #results .feature .stat-label{font-size:14px;margin-top:6px}
+#roles .problem:first-child{background:var(--gold);border-color:var(--gold)}
+#roles .problem:first-child:hover{border-color:var(--gold)}
+#roles .problem:first-child .n,#roles .problem:first-child h3,#roles .problem:first-child p,#roles .problem:first-child .sub,#roles .problem:first-child .link-gold{color:#fff}
+#roles .problem:first-child .link-gold{border-bottom-color:#fff;text-decoration-color:#fff}
+#results .feature:not(.second){background:#151515;color:var(--text);border:1px solid var(--line);border-top:4px solid var(--gold)}
+#results .feature:not(.second) .feature-eyebrow{color:var(--red-text)}
+#results .feature:not(.second) .feature-quote{border-top-color:var(--line)}
+#results .feature:not(.second) .stat{border-top-color:var(--line)}
+#results .feature:not(.second) .stat.is-gold{border-top-color:var(--gold)}
+#results .feature:not(.second) .stat .stat-num,#results .feature:not(.second) .stat.is-gold .stat-num{color:var(--red-text)}
+#results .feature:not(.second) .stat-label{color:var(--text-2)}
+#results .feature:not(.second) .btn{background:var(--gold);color:#fff}
 @media (max-width:760px){#roles .problem{padding:22px 20px}#results .feature{padding:26px 20px}}
 </style>
 </head>
