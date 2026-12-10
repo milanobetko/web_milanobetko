@@ -390,6 +390,22 @@ h3 { font-weight: 700; letter-spacing: -0.01em; }
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init',PIXEL_ID);fbq('track','PageView');})();
 </script>
+<style id="bc-interactive">
+.mesh{cursor:move}
+.chart svg{cursor:ew-resize;touch-action:pan-y}
+.net svg{touch-action:pan-y}
+.net .halo,.net .node,.net .you,.net .you-ring{cursor:grab}
+.net .you-ring{pointer-events:all}
+.net svg.dragging,.net svg.dragging *{cursor:grabbing}
+.net .node:hover{fill:var(--fg)}
+.net .halo:hover{opacity:.28}
+.ring .glow,.ring .lbl{cursor:pointer;pointer-events:all}
+.grid-dots i{cursor:pointer;transition:background .15s,transform .15s}
+.grid-dots i:hover{transform:scale(1.25);background:#555}
+.grid-dots i.on:hover{background:var(--lime)}
+.ihint{margin-top:.6rem;font-size:.8rem;color:var(--muted);letter-spacing:.02em}
+@media (hover:none){.ihint{display:none}}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" height="0" style="position:absolute" width="0"><symbol id="logo" viewbox="32 35 646 109"><g fill="#E2550B" transform="translate(-41 -121)">
@@ -484,6 +500,7 @@ fbq('init',PIXEL_ID);fbq('track','PageView');})();
 </div>
 <div class="chart">
 <svg aria-label="Graf: lineárne úsilie rastie pomaly, výsledok s AI rastie exponenciálne, medzi nimi sa otvára rozdiel" id="curve" role="img" viewbox="0 0 560 400"></svg>
+<p class="ihint">Prejdite myšou po grafe a pozrite, ako rozdiel rastie v čase.</p>
 </div>
 </div>
 </section>
@@ -526,6 +543,7 @@ fbq('init',PIXEL_ID);fbq('track','PageView');})();
 <p class="lead">Účastník neodchádza len s vlastným projektom. Odchádza s plánom, ako AI rozšíriť do tímu a firmy, a s rolou toho, kto to povedie.</p>
 </div>
 <div class="net"><svg aria-label="Sieť ľudí vo firme: AI sa šíri od jedného človeka do tímu a do celej firmy" id="net" role="img" viewbox="0 0 640 330"></svg></div>
+<p class="ihint">Body siete môžete chytiť myšou a presúvať.</p>
 <div aria-label="Fáza šírenia" class="seg" id="netSeg" role="group">
 <button aria-pressed="false" data-s="0" type="button">Váš človek</button>
 <button aria-pressed="true" data-s="1" type="button">Jeho tím</button>
@@ -570,6 +588,7 @@ fbq('init',PIXEL_ID);fbq('track','PageView');})();
 <div aria-hidden="true" class="flow">
 <span class="cap">Procesy vo firme</span>
 <div class="grid-dots" id="dots"></div>
+<p class="ihint">Kliknutím alebo ťahaním označte procesy.</p>
 <div class="stem"><i></i><i></i><i></i></div>
 <span class="cap">Príležitosti podľa návratnosti</span>
 <div class="flow-row"><span class="pick">Príležitosť 01</span><span>Príležitosť 02</span><span>Príležitosť 03</span><span class="dash">Neskôr</span></div>
@@ -782,6 +801,7 @@ fbq('init',PIXEL_ID);fbq('track','PageView');})();
       + 0.13 * Math.exp(-((x - 1.5) * (x - 1.5) + (z - 1.9) * (z - 1.9)) / 0.16)
       + 0.1 * Math.exp(-((x + 0.15) * (x + 0.15) + (z - 1.25) * (z - 1.25)) / 0.1);
   }
+  var vx = 0, vy = 0;
   function drawMesh() {
     var c = $("mesh"); if (!c) return;
     var W = c.clientWidth, f = Math.max(380, Math.min(W * 0.52, 680)), hor = 78, H = Math.round(hor + f * 0.6);
@@ -789,7 +809,7 @@ fbq('init',PIXEL_ID);fbq('track','PageView');})();
     c.style.height = H + "px"; c.width = W * dpr; c.height = H * dpr;
     var g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     var cam = 0.92, zc = 1.15, NX = 56, NZ = 34, X0 = -4.2, X1 = 4.2, Z0 = 0.05, Z1 = 4.4;
-    function P(x, z) { var s = f / (z + zc); return [W / 2 + x * s, hor + (cam - terrain(x, z)) * s]; }
+    function P(x, z) { var s = f / (z + zc); return [W / 2 + (x - vx * 1.1) * s, hor + (cam + vy * 0.16 - terrain(x, z)) * s]; }
     for (var j = NZ - 1; j >= 0; j--) {
       var za = Z0 + (Z1 - Z0) * j / NZ, zb = Z0 + (Z1 - Z0) * (j + 1) / NZ;
       var a = 0.12 + 0.55 * Math.pow(1 - j / NZ, 1.3);
@@ -815,6 +835,21 @@ fbq('init',PIXEL_ID);fbq('track','PageView');})();
     g.fillText(label, Math.max(half, Math.min(W - half, pk[0])), pk[1] - 62);
   }
   drawMesh();
+  (function () {
+    var c = $("mesh"); if (!c || calm) return;
+    var tx = 0, ty = 0, raf = null;
+    function step() {
+      vx += (tx - vx) * 0.14; vy += (ty - vy) * 0.14; drawMesh();
+      raf = (Math.abs(tx - vx) + Math.abs(ty - vy) > 0.002) ? requestAnimationFrame(step) : null;
+    }
+    function go() { if (!raf) raf = requestAnimationFrame(step); }
+    c.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      var r = c.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2; go();
+    });
+    c.addEventListener("pointerleave", function () { tx = 0; ty = 0; go(); });
+  })();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawMesh);
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(drawMesh, 120); });
 
@@ -840,16 +875,22 @@ fbq('init',PIXEL_ID);fbq('track','PageView');})();
     function X(t) { return x0 + (x1 - x0) * t; }
     function L(t) { return yb - 62 * t; }
     function E(t) { return yb - 300 * (Math.exp(k * t) - 1) / (Math.exp(k) - 1); }
+    function axis() {
     s.appendChild(el("path", { d: "M" + x0 + " " + yb + "H" + x1, stroke: "#4A4A4A", "stroke-width": 1.5, fill: "none" }));
     for (var i = 0; i <= 24; i++) { var tx = X(i / 24); s.appendChild(el("path", { d: "M" + tx + " " + yb + "v" + (i % 6 === 0 ? 14 : 7), stroke: "#4A4A4A", "stroke-width": 1.5 })); }
+    }
     var tc = 0; for (var t = 0.05; t < 1; t += 0.005) { if (E(t) < L(t)) { tc = t; break; } }
-    var tg = 0.9, gap = "M" + X(tc) + " " + L(tc);
+    function render(tg) {
+      while (s.firstChild) s.removeChild(s.firstChild);
+      axis();
+      var t, d;
+    var gap = "M" + X(tc) + " " + L(tc);
     for (t = tc; t <= tg; t += 0.01) gap += "L" + X(t).toFixed(1) + " " + E(t).toFixed(1);
     gap += "L" + X(tg) + " " + E(tg).toFixed(1) + "L" + X(tg) + " " + L(tg) + "Z";
     s.appendChild(el("path", { d: gap, fill: ORANGE, opacity: 0.38 }));
     s.appendChild(el("path", { d: "M" + X(tg) + " " + yb + "V40", stroke: "#8A8A8A", "stroke-width": 1.5, "stroke-dasharray": "5 6", fill: "none" }));
     s.appendChild(el("path", { d: "M" + x0 + " " + L(0) + "L" + x1 + " " + L(1), stroke: "#D8D8D8", "stroke-width": 3, fill: "none" }));
-    var d = ""; for (t = 0; t <= 1.0001; t += 0.01) d += (t === 0 ? "M" : "L") + X(t).toFixed(1) + " " + E(t).toFixed(1);
+    d = ""; for (t = 0; t <= 1.0001; t += 0.01) d += (t === 0 ? "M" : "L") + X(t).toFixed(1) + " " + E(t).toFixed(1);
     s.appendChild(el("path", { d: d, stroke: ORANGE, "stroke-width": 16, opacity: 0.25, fill: "none", "stroke-linecap": "round" }));
     s.appendChild(el("path", { d: d, stroke: ORANGE, "stroke-width": 5, fill: "none", "stroke-linecap": "round" }));
     s.appendChild(el("circle", { cx: X(tg), cy: L(tg), r: 9, fill: "#E8E8E8" }));
@@ -858,6 +899,18 @@ fbq('init',PIXEL_ID);fbq('track','PageView');})();
     s.appendChild(el("text", { x: X(tg) - 14, y: 48, fill: ORANGE, "text-anchor": "end" }, "S AI"));
     s.appendChild(el("text", { x: X(tg) - 18, y: (E(tg) + L(tg)) / 2 + 20, fill: "#fff", "text-anchor": "end" }, "Rozdiel"));
     s.appendChild(el("text", { x: X(0.25), y: L(0.25) - 22, fill: "#BDBDBD" }, "Lineárne úsilie"));
+    }
+    var cur = 0.9, want = 0.9, raf = null;
+    render(cur);
+    function step() { cur += (want - cur) * 0.25; render(cur); raf = Math.abs(want - cur) > 0.002 ? requestAnimationFrame(step) : null; }
+    function move(e) {
+      var r = s.getBoundingClientRect(), t = ((e.clientX - r.left) / r.width * 560 - x0) / (x1 - x0);
+      want = Math.max(tc + 0.22, Math.min(0.97, t)); if (!raf) raf = requestAnimationFrame(step);
+    }
+    var down = false;
+    s.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || down) move(e); });
+    s.addEventListener("pointerdown", function (e) { down = true; move(e); });
+    window.addEventListener("pointerup", function () { down = false; });
   })();
 
   /* Today vs with AI */
@@ -907,8 +960,27 @@ fbq('init',PIXEL_ID);fbq('track','PageView');})();
     var E = edges.map(function (e) { var l = el("line", { x1: pts[e[0]][0], y1: pts[e[0]][1], x2: pts[e[1]][0], y2: pts[e[1]][1], "class": "edge" }); s.appendChild(l); return l; });
     var Hh = pts.map(function (p) { var h = el("circle", { cx: p[0], cy: p[1], r: 22, "class": "halo" }); s.appendChild(h); return h; });
     var N = pts.map(function (p, i) { var n = el("circle", { cx: p[0], cy: p[1], r: i === 0 ? 9 : 6 + (i % 3), "class": i === 0 ? "you" : "node" }); s.appendChild(n); return n; });
-    s.appendChild(el("circle", { cx: 320, cy: 170, r: 17, "class": "you-ring" }));
-    s.appendChild(el("text", { x: 344, y: 176 }, "Váš človek"));
+    var youRing = el("circle", { cx: 320, cy: 170, r: 17, "class": "you-ring" }), youTxt = el("text", { x: 344, y: 176 }, "Váš človek");
+    s.appendChild(youRing); s.appendChild(youTxt);
+    (function () {
+      var drag = -1, moved = false;
+      function at(e) { var m = s.getScreenCTM(); if (!m) return null; var q = s.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; return q.matrixTransform(m.inverse()); }
+      function place(i, x, y) {
+        x = Math.max(14, Math.min(626, x)); y = Math.max(14, Math.min(316, y)); pts[i] = [x, y];
+        N[i].setAttribute("cx", x); N[i].setAttribute("cy", y); Hh[i].setAttribute("cx", x); Hh[i].setAttribute("cy", y);
+        edges.forEach(function (ed, k) {
+          if (ed[0] === i) { E[k].setAttribute("x1", x); E[k].setAttribute("y1", y); }
+          if (ed[1] === i) { E[k].setAttribute("x2", x); E[k].setAttribute("y2", y); }
+        });
+        if (i === 0) { youRing.setAttribute("cx", x); youRing.setAttribute("cy", y); youTxt.setAttribute("x", x + 24); youTxt.setAttribute("y", y + 6); }
+      }
+      function grab(i) { return function (e) { drag = i; s.classList.add("dragging"); try { s.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); }; }
+      pts.forEach(function (p, i) { Hh[i].addEventListener("pointerdown", grab(i)); N[i].addEventListener("pointerdown", grab(i)); });
+      youRing.addEventListener("pointerdown", grab(0));
+      s.addEventListener("pointermove", function (e) { if (drag < 0) return; var q = at(e); if (q) place(drag, q.x, q.y); });
+      function drop() { drag = -1; s.classList.remove("dragging"); }
+      s.addEventListener("pointerup", drop); s.addEventListener("pointercancel", drop);
+    })();
     var caps = ["<b>Váš človek.</b> 10 týždňov stavia a rozbieha vlastný AI projekt.", "<b>Jeho tím.</b> Projekt beží a tím podľa neho pracuje novým spôsobom.", "<b>Celá firma.</b> Ambasádor šíri akčný plán implementácie ďalej."];
     var lim = [0, 2, 99], btns = $("netSeg").querySelectorAll("button");
     function show(st) {
@@ -956,7 +1028,10 @@ fbq('init',PIXEL_ID);fbq('track','PageView');})();
     }
     function pick(k) { if (timer) { clearInterval(timer); timer = null; } set(k); }
     items.forEach(function (li, j) { li.addEventListener("click", function () { pick(j); }); });
-    nodes.forEach(function (n, j) { n.addEventListener("click", function () { pick(j); }); });
+    nodes.forEach(function (n, j) { n.addEventListener("click", function () { pick(j); }); n.addEventListener("pointerenter", function () { pick(j); }); });
+    glows.forEach(function (n, j) { n.addEventListener("pointerenter", function () { pick(j); }); });
+    labels.forEach(function (n, j) { n.addEventListener("pointerenter", function () { pick(j); }); });
+    items.forEach(function (li, j) { li.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pick(j); }); });
     var cur = 0; set(0);
     if (!calm) timer = setInterval(function () { cur = (cur + 1) % 5; set(cur); }, 2600);
   })();
@@ -967,6 +1042,11 @@ fbq('init',PIXEL_ID);fbq('track','PageView');})();
     var on = [2, 7, 13, 20, 26, 30, 33, 38, 44, 47, 51, 57, 62], h = "";
     for (var i = 0; i < 64; i++) h += '<i' + (on.indexOf(i) >= 0 ? ' class="on"' : "") + "></i>";
     d.innerHTML = h;
+    var paintOn = null;
+    function flip(t, force) { if (t && t.tagName === "I") { if (force === null) t.classList.toggle("on"); else t.classList.toggle("on", force); } }
+    d.addEventListener("pointerdown", function (e) { if (e.target.tagName !== "I") return; paintOn = !e.target.classList.contains("on"); flip(e.target, paintOn); e.preventDefault(); });
+    d.addEventListener("pointerover", function (e) { if (paintOn !== null) flip(e.target, paintOn); });
+    window.addEventListener("pointerup", function () { paintOn = null; });
   })();
 
   var toggle = $("toggleNotes") || document.createElement("button");
