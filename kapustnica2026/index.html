@@ -7,7 +7,7 @@
 <meta name="description" content="Zoznam surovín na vianočnú kapustnicu. A1 &amp; Orieškový klub.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vianočná kapustnica · A1 &amp; Orieškový klub a Orieškový klub">
-<meta property="og:description" content="Zoznam surovín. Odškrtni, čo je zabezpečené, a vyber, kto to zabezpečí.">
+<meta property="og:description" content="Zoznam surovín. Odškrtni, čo je zabezpečené.">
 <meta property="og:url" content="https://milanobetko.com/kapustnica2026/">
 <meta property="og:image" content="https://milanobetko.com/kapustnica2026/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -54,7 +54,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:
 h2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:28px;line-height:1.1;color:var(--berry);margin:30px 0 4px;display:flex;align-items:center;gap:14px}
 h2::after{content:"";flex:1;height:1px;background:var(--rule)}
 ul{list-style:none;margin:0;padding:0}
-.row{border-bottom:1px dotted var(--rule);padding:4px 0 10px}
+.row{border-bottom:1px dotted var(--rule);padding:2px 0 4px}
 .row:last-child{border-bottom:0}
 .it{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:10px 0 4px;min-height:52px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:6px}
 .box{flex:none;width:26px;height:26px;border:1.5px solid var(--pine);border-radius:50%;display:grid;place-items:center;transition:background .2s,transform .2s}
@@ -131,7 +131,7 @@ ul{list-style:none;margin:0;padding:0}
     <ol class="steps" id="steps"></ol>
     <p class="hint">Suroviny a množstvá sú v záložke Nákup.</p>
   </section>
-  <p class="foot"><b>Veselé Vianoce</b>V záložke Nákup ťukni na surovinu, keď je zabezpečená, a vyber, kto ju zabezpečí. Zmeny vidia všetci.</p>
+  <p class="foot"><b>Veselé Vianoce</b>V záložke Nákup ťukni na surovinu, keď je zabezpečená. Zmeny vidia všetci.</p>
 </main>
 <script>
 {
@@ -140,7 +140,7 @@ const FALLBACK=[
  ["kap","Základ","Kvasená kapusta","12 kg","",false,""],
  ["ple","Základ","Údené bravčové plece","cca 3 kg","",false,""],
  ["klo","Základ","Domáce klobásky","cca 18 ks","",false,""],
- ["zem","Základ","Zemiaky","cca 35 ks","",false,""],
+ ["zem","Základ","Zemiaky","cca 6 kg","",false,""],
  ["mas","Základ","Škvarená bravčová masť","750 g","",false,""],
  ["cib","Základ","Cibuľa","cca 3 kg","",false,""],
  ["ces","Základ","Cesnak","cca 220 g","",false,""],
@@ -167,8 +167,7 @@ const tbd=q=>/doplni/i.test(q||"");
 function render(){
  const cats=[];for(const r of rows)if(!cats.includes(r.cat))cats.push(r.cat);
  list.innerHTML=cats.map(c=>'<h2>'+esc(c)+'</h2><ul>'+rows.filter(r=>r.cat===c).map(r=>
-  '<li class="row"><button type="button" class="it'+(r.done?' on':'')+'" data-id="'+esc(r.id)+'" aria-pressed="'+!!r.done+'"><span class="box">'+tick+'</span><span class="tx"><span class="nm">'+esc(r.name)+'</span><span class="lead"></span><span class="q'+(tbd(r.qty)?' tbd':'')+'">'+esc(r.qty)+'</span></span></button>'+(r.note?'<span class="note">'+esc(r.note)+'</span>':'')+
-  '<div class="who"><span>Zabezpečí:</span>'+P.map(x=>'<button type="button" class="pp'+(r.who===x?' sel':'')+'" data-id="'+esc(r.id)+'" data-p="'+x+'" aria-pressed="'+(r.who===x)+'">'+x+'</button>').join('')+'</div></li>').join('')+'</ul>').join('');
+  '<li class="row"><button type="button" class="it'+(r.done?' on':'')+'" data-id="'+esc(r.id)+'" aria-pressed="'+!!r.done+'"><span class="box">'+tick+'</span><span class="tx"><span class="nm">'+esc(r.name)+'</span><span class="lead"></span><span class="q'+(tbd(r.qty)?' tbd':'')+'">'+esc(r.qty)+'</span></span></button>'+(r.note?'<span class="note">'+esc(r.note)+'</span>':'')+'</li>').join('')+'</ul>').join('');
  const n=rows.filter(r=>r.done).length;
  cnt.textContent=n+" z "+rows.length+" zabezpečených";
  fill.style.width=(rows.length?n/rows.length*100:0)+"%";
@@ -184,16 +183,17 @@ async function call(q){
 const DEMO=API.indexOf("__")===0;const LK="kapustnica-demo";
 if(DEMO){try{const s=JSON.parse(localStorage.getItem(LK)||"null");if(s)for(const r of rows){if(s[r.id]){r.done=!!s[r.id].d;r.who=s[r.id].w||""}}}catch(e){}}
 function saveDemo(){try{const s={};for(const r of rows)s[r.id]={d:r.done,w:r.who};localStorage.setItem(LK,JSON.stringify(s))}catch(e){}}
+const QO={zem:"cca 6 kg"};const fix=d=>d.map(r=>QO[r.id]?Object.assign(r,{qty:QO[r.id]}):r);
 async function load(){
  if(DEMO){status("Ukážka: zmeny sa zatiaľ ukladajú len v tomto zariadení");return}
  if(pending)return;
- try{const d=await call("");if(pending)return;rows=d;online=true;render();status("Uložené pre všetkých · aktualizované "+now())}
+ try{const d=await call("");if(pending)return;rows=fix(d);online=true;render();status("Uložené pre všetkých · aktualizované "+now())}
  catch(e){status(online?"Nepodarilo sa obnoviť, skúšam znova…":"Zoznam sa nepodarilo načítať zo servera. Zmeny sa zatiaľ neuložia.",true)}
 }
 async function set(id,f,v){
  if(DEMO){saveDemo();return}
  pending++;status("Ukladám…");
- try{const d=await call("id="+encodeURIComponent(id)+"&f="+f+"&v="+encodeURIComponent(v));pending--;if(!pending){rows=d;render()}status("Uložené pre všetkých · "+now())}
+ try{const d=await call("id="+encodeURIComponent(id)+"&f="+f+"&v="+encodeURIComponent(v));pending--;if(!pending){rows=fix(d);render()}status("Uložené pre všetkých · "+now())}
  catch(e){pending--;status("Zmena sa neuložila. Skontroluj pripojenie a skús znova.",true);load()}
 }
 list.addEventListener("click",e=>{
