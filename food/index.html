@@ -100,7 +100,6 @@ h1 .lt{font-weight:300;letter-spacing:-.02em}
 .band-track span{font-size:clamp(20px,2.4vw,30px);font-weight:800;letter-spacing:-.01em;text-transform:uppercase;padding:16px 18px;white-space:nowrap}
 .band-track i{font-style:normal;opacity:.45;padding:16px 0}
 @keyframes run{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.band-track{animation:none}}
 
 /* sections */
 .sec{padding-block:clamp(72px,9vw,128px)}
@@ -150,16 +149,17 @@ h2{margin:0;font-size:clamp(38px,5.4vw,72px);line-height:.98;font-weight:800;let
 @media (max-width:520px){.tiles{grid-template-columns:1fr;gap:32px}}
 
 /* ways to work */
-.ways{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.way{padding:30px 28px;display:flex;flex-direction:column;gap:14px;min-width:0;border:2px solid var(--white)}
-.way .k{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--saf)}
-.way h3{margin:0;font-size:clamp(28px,2.8vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
-.way p{margin:0;font-size:17px;flex:1;color:var(--t2)}
-.way .ft{padding-top:14px;font-weight:700;font-size:15px;border-top:1px solid var(--line)}
-.way.lead-card{background:var(--saf);color:var(--on);border-color:var(--saf)}
-.way.lead-card .k,.way.lead-card p{color:var(--on)}
-.way.lead-card .ft{border-top:2px solid var(--on)}
-@media (max-width:900px){.ways{grid-template-columns:1fr}}
+.offer4{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.offer4 article{border:1px solid var(--line);border-top:4px solid var(--saf);padding:26px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.offer4 .k{margin:0;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--saf)}
+.offer4 h3{margin:0;font-size:clamp(24px,2.4vw,30px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.offer4 .for{margin:0;font-size:16px;font-weight:700}
+.offer4 ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;flex:1}
+.offer4 li{position:relative;padding-left:18px;font-size:16px;line-height:1.45;color:var(--t2)}
+.offer4 li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--saf)}
+.offer4 .go{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:1180px){.offer4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.offer4{grid-template-columns:1fr}}
 
 /* references */
 .quotes{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 36px}
@@ -231,8 +231,8 @@ footer a:hover{color:var(--saf)}
   </div>
   <div class="band" aria-label="Brands">
     <div class="band-track">
-      <span>Subway</span><i>/</i><span>Yoplait</span><i>/</i><span>Heineken</span><i>/</i><span>Danone</span><i>/</i><span>Nutricia</span><i>/</i><span>Groupe Bel</span><i>/</i><span>Mars Wrigley</span><i>/</i><span>P&amp;G</span><i>/</i><span>Coca-Cola</span><i>/</i><span>Pernod Ricard</span><i>/</i><span>Pizza Hut</span><i>/</i><span>Tesco</span><i>/</i>
-      <span aria-hidden="true">Subway</span><i aria-hidden="true">/</i><span aria-hidden="true">Yoplait</span><i aria-hidden="true">/</i><span aria-hidden="true">Heineken</span><i aria-hidden="true">/</i><span aria-hidden="true">Danone</span><i aria-hidden="true">/</i><span aria-hidden="true">Nutricia</span><i aria-hidden="true">/</i><span aria-hidden="true">Groupe Bel</span><i aria-hidden="true">/</i><span aria-hidden="true">Mars Wrigley</span><i aria-hidden="true">/</i><span aria-hidden="true">P&amp;G</span><i aria-hidden="true">/</i><span aria-hidden="true">Coca-Cola</span><i aria-hidden="true">/</i><span aria-hidden="true">Pernod Ricard</span><i aria-hidden="true">/</i><span aria-hidden="true">Pizza Hut</span><i aria-hidden="true">/</i><span aria-hidden="true">Tesco</span><i aria-hidden="true">/</i>
+      <span>Subway</span><i>/</i><span>Yoplait</span><i>/</i><span>Heineken</span><i>/</i><span>Danone</span><i>/</i><span>Nutricia</span><i>/</i><span>Groupe Bel</span><i>/</i><span>Mars</span><i>/</i><span>Wrigley</span><i>/</i><span>P&amp;G</span><i>/</i><span>Coca-Cola</span><i>/</i><span>Pernod Ricard</span><i>/</i><span>Pizza Hut</span><i>/</i><span>Tesco</span><i>/</i>
+      <span aria-hidden="true">Subway</span><i aria-hidden="true">/</i><span aria-hidden="true">Yoplait</span><i aria-hidden="true">/</i><span aria-hidden="true">Heineken</span><i aria-hidden="true">/</i><span aria-hidden="true">Danone</span><i aria-hidden="true">/</i><span aria-hidden="true">Nutricia</span><i aria-hidden="true">/</i><span aria-hidden="true">Groupe Bel</span><i aria-hidden="true">/</i><span aria-hidden="true">Mars</span><i aria-hidden="true">/</i><span aria-hidden="true">Wrigley</span><i aria-hidden="true">/</i><span aria-hidden="true">P&amp;G</span><i aria-hidden="true">/</i><span aria-hidden="true">Coca-Cola</span><i aria-hidden="true">/</i><span aria-hidden="true">Pernod Ricard</span><i aria-hidden="true">/</i><span aria-hidden="true">Pizza Hut</span><i aria-hidden="true">/</i><span aria-hidden="true">Tesco</span><i aria-hidden="true">/</i>
     </div>
   </div>
 </section>
@@ -246,23 +246,9 @@ footer a:hover{color:var(--saf)}
     </div>
 
     <div class="group">
-      <h3 class="glabel">FMCG, food &amp; QSR</h3>
+      <h3 class="glabel">Food &amp; Drinks, CPG &amp; QSR</h3>
       <ul class="names">
-        <li>Subway</li><li>Yoplait</li><li>Groupe Bel</li><li>Nutricia</li><li>Danone</li><li>Mars Wrigley</li><li>P&amp;G</li><li>Coca-Cola</li><li>Shell Café</li><li>Pizza Hut</li>
-      </ul>
-    </div>
-
-    <div class="group">
-      <h3 class="glabel">Beer, wine &amp; spirits</h3>
-      <ul class="names">
-        <li>Heineken</li><li>Pernod Ricard</li><li>Molson Coors</li><li>Brown-Forman</li><li>AB InBev</li><li>Hubert</li>
-      </ul>
-    </div>
-
-    <div class="group">
-      <h3 class="glabel">Food delivery</h3>
-      <ul class="names">
-        <li>Uber Eats</li><li>Wolt</li><li>Bolt Food</li><li>foodpanda</li><li>foodora</li><li>Deliveroo</li><li>Delivery Hero</li><li>Glovo</li>
+        <li>Subway</li><li>Yoplait</li><li>Groupe Bel</li><li>Nutricia</li><li>Danone</li><li>Mars</li><li>Wrigley</li><li>P&amp;G</li><li>Shell Café</li><li>Pizza Hut</li><li>Coca-Cola</li><li>Heineken</li><li>Pernod Ricard</li><li>Brown-Forman</li><li>Hubert</li>
       </ul>
     </div>
   </div>
@@ -311,25 +297,11 @@ footer a:hover{color:var(--saf)}
       <p class="eyebrow">How to work together <span>/ One path. Start where it makes sense for you</span></p>
       <h2 id="h-work">Plan it, lead it, <span class="hi">build it.</span></h2>
     </div>
-    <div class="ways">
-      <article class="way">
-        <span class="k">Start here</span>
-        <h3>2027+ Growth Plan</h3>
-        <p>Your P&amp;L, funnel and market, turned into a growth diagnosis &amp; roadmap for 2027. Yours to run, with or without me.</p>
-        <div class="ft">14 days, fixed price</div>
-      </article>
-      <article class="way lead-card">
-        <span class="k">Fractional / Interim</span>
-        <h3>Growth Leadership</h3>
-        <p>I lead marketing, agencies and budget as part of your team, or I mentor your existing team to lead it. Fractional for ongoing direction, interim to bridge a gap or run a turnaround.</p>
-        <div class="ft">Fractional 20-40% of FTE, or a fixed-term mandate</div>
-      </article>
-      <article class="way">
-        <span class="k">Growth Engine</span>
-        <h3>Build, run, hand over</h3>
-        <p>An AI-enabled acquisition system that opens new markets and books qualified meetings. Built and run with your team, then it is yours.</p>
-        <div class="ft"><a class="lnk" href="https://growandprosper.eu" target="_blank" rel="noopener">Grow &amp; Prosper &#8594;</a></div>
-      </article>
+    <div class="offer4">
+      <article><p class="k">01 / Start with a plan</p><h3>2027+ Growth Strategy &amp; Plan</h3><p class="for">Your numbers, turned into a growth plan.</p><ul><li>Your P&amp;L, funnel and market, turned into a growth diagnosis and roadmap for 2027.</li><li>A prioritized 12-month plan based on your numbers.</li><li>Yours to run, with or without me. 2 to 4 weeks, fixed price.</li></ul><p class="go"><a class="lnk" href="https://milanobetko.com/strategy2027/">See Strategy 2027+ &#8594;</a></p></article>
+      <article><p class="k">02 / A leader in the team</p><h3>Fractional CMO</h3><p class="for">Strategy &amp; Execution Leadership.</p><ul><li>A senior strategist in your leadership team. Not a full-time hire.</li><li>Strategy and execution, reported in revenue and margin.</li><li>20-40% of a full-time seat. Max 2 new mandates per quarter.</li></ul><p class="go"><a class="lnk" href="https://milanobetko.com/fractional-cmo/">See Fractional CMO &#8594;</a></p></article>
+      <article><p class="k">03 / Own the system</p><h3>B2B Acquisition Engine</h3><p class="for">New B2B customers, on a system you own.</p><ul><li>We build &amp; operate B2B acquisition. The engine stays yours.</li><li>Weekly qualified meetings booked: email, LinkedIn and WhatsApp.</li><li>Live in 3-5 weeks. Exit on 30 days' notice.</li></ul><p class="go"><a class="lnk" href="https://milanobetko.com/b2b-acquisition/">See B2B Acquisition &#8594;</a></p></article>
+      <article><p class="k">04 / A new market</p><h3>International Expansion</h3><p class="for">Take your business to new markets.</p><ul><li>Diagnosis, strategy, launch and leadership from one senior operator.</li><li>Expansion Deep Dive in 10 working days: your Expansion Strategy &amp; Plan.</li><li>Done before in 7, 13 and 27 markets. EU, EMEA and global.</li></ul><p class="go"><a class="lnk" href="https://milanobetko.com/expansion/">See Expansion &#8594;</a></p></article>
     </div>
   </div>
 </section>
